@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
@@ -10,10 +9,12 @@ namespace Sts2McpBridge.Bridge;
 public sealed class WebSocketBridgeClient
 {
     private readonly Uri bridgeUri;
-    private readonly ClientWebSocket socket = new();
+    private ClientWebSocket? socket;
     private readonly JsonSerializerOptions jsonOptions = new()
     {
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        PropertyNameCaseInsensitive = true,
+        Converters = { new UtcDateTimeOffsetConverter() }
     };
 
     private IIntentDispatcher dispatcher = new PlaceholderIntentDispatcher();
@@ -32,10 +33,14 @@ public sealed class WebSocketBridgeClient
 
     public async Task ConnectAsync(CancellationToken cancellationToken = default)
     {
-        if (socket.State == WebSocketState.Open)
+        if (socket?.State == WebSocketState.Open)
         {
             return;
         }
+
+        // Create a fresh socket — ClientWebSocket instances can't be reused after close.
+        socket = new ClientWebSocket();
+        receiveLoopStarted = 0;
 
         await socket.ConnectAsync(bridgeUri, cancellationToken);
         await SendAsync(new HelloMessage("hello", ProtocolConstants.ProtocolVersion, sessionId, "0.1.0"), cancellationToken);
@@ -48,7 +53,7 @@ public sealed class WebSocketBridgeClient
 
     public async Task CloseAsync(CancellationToken cancellationToken = default)
     {
-        if (socket.State is WebSocketState.Open or WebSocketState.CloseReceived)
+        if (socket?.State is WebSocketState.Open or WebSocketState.CloseReceived)
         {
             await socket.CloseAsync(WebSocketCloseStatus.NormalClosure, "shutdown", cancellationToken);
         }
@@ -68,9 +73,9 @@ public sealed class WebSocketBridgeClient
     {
         var buffer = new byte[64 * 1024];
 
-        while (socket.State == WebSocketState.Open)
+        while (socket?.State == WebSocketState.Open)
         {
-            WebSocketReceiveResult result;
+            ValueWebSocketReceiveResult result;
             var offset = 0;
 
             do
@@ -110,6 +115,11 @@ public sealed class WebSocketBridgeClient
 
     private Task SendAsync<TMessage>(TMessage message, CancellationToken cancellationToken)
     {
+        if (socket is null)
+        {
+            throw new InvalidOperationException("WebSocket is not connected.");
+        }
+
         var json = JsonSerializer.Serialize(message, jsonOptions);
         var payload = Encoding.UTF8.GetBytes(json);
         return socket.SendAsync(payload, WebSocketMessageType.Text, true, cancellationToken);

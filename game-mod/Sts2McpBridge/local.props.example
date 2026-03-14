@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <!-- Path to STS2 install (Steam default shown) -->
+    <STS2GamePath>C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2</STS2GamePath>
+
+    <!-- Path to Godot 4.5.1 Mono executable (needed to export .pck) -->
+    <GodotExePath>C:\path\to\Godot_v4.5.1-stable_mono_win64.exe</GodotExePath>
+  </PropertyGroup>
+</Project>

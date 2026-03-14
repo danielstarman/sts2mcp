@@ -2,3 +2,13 @@ node_modules/
 dist/
 coverage/
 *.tsbuildinfo
+
+# C# build outputs
+game-mod/Sts2McpBridge/bin/
+game-mod/Sts2McpBridge/obj/
+
+# User-specific machine paths (copy local.props.example)
+game-mod/Sts2McpBridge/local.props
+
+# Godot pack artifacts
+game-mod/Sts2McpBridge/pack/.godot/

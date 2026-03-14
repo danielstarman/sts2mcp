@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "sts2": {
+      "command": "node",
+      "args": ["packages/mcp-server/dist/index.js"],
+      "cwd": "C:\\Users\\dstar\\Code\\sts2mcp"
+    }
+  }
+}
