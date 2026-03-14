@@ -1,0 +1,97 @@
+{
+  "protocolVersion": "0.1.0",
+  "sessionId": "session-1",
+  "runId": "run-1",
+  "snapshotVersion": 12,
+  "connectedAt": "2026-03-10T01:00:00.000Z",
+  "updatedAt": "2026-03-10T01:02:10.000Z",
+  "screen": {
+    "kind": "combat",
+    "label": "Combat",
+    "canProgress": false
+  },
+  "player": {
+    "classId": "ironclad",
+    "name": "Ironclad",
+    "currentHealth": 55,
+    "maxHealth": 80,
+    "gold": 109,
+    "energy": 3,
+    "block": 0,
+    "relics": [
+      "Burning Blood"
+    ],
+    "potions": [
+      "Strength Potion"
+    ]
+  },
+  "combat": {
+    "turn": 2,
+    "phase": "player_turn",
+    "player": {
+      "id": "player",
+      "name": "Ironclad",
+      "currentHealth": 55,
+      "maxHealth": 80,
+      "block": 0,
+      "intents": [],
+      "statuses": []
+    },
+    "enemies": [
+      {
+        "id": "jaw-worm-1",
+        "name": "Jaw Worm",
+        "currentHealth": 32,
+        "maxHealth": 40,
+        "block": 0,
+        "intents": [
+          "attack"
+        ],
+        "statuses": []
+      }
+    ],
+    "cards": [
+      {
+        "instanceId": "card-1",
+        "cardId": "strike_red",
+        "name": "Strike",
+        "zone": "hand",
+        "cost": 1,
+        "upgraded": false,
+        "playable": true,
+        "targets": [
+          "jaw-worm-1"
+        ]
+      }
+    ]
+  },
+  "choices": [],
+  "availableActions": [
+    {
+      "name": "play_card",
+      "description": "Play a card from hand.",
+      "requiresSnapshotVersion": true,
+      "parameters": [
+        {
+          "name": "instanceId",
+          "type": "string",
+          "required": true,
+          "description": "Card instance id."
+        },
+        {
+          "name": "targetId",
+          "type": "string",
+          "required": false,
+          "description": "Optional target id."
+        }
+      ]
+    },
+    {
+      "name": "end_turn",
+      "description": "End the current turn.",
+      "requiresSnapshotVersion": true,
+      "parameters": []
+    }
+  ],
+  "annotations": {}
+}

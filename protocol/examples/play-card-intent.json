@@ -1,0 +1,10 @@
+{
+  "protocolVersion": "0.1.0",
+  "sessionId": "session-1",
+  "snapshotVersion": 12,
+  "name": "play_card",
+  "arguments": {
+    "instanceId": "card-1",
+    "targetId": "jaw-worm-1"
+  }
+}

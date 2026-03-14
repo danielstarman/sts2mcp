@@ -1,0 +1,14 @@
+{
+  "type": "dispatch_intent",
+  "requestId": "cb87f866-6eb1-4660-bca2-b7e39583b36f",
+  "intent": {
+    "protocolVersion": "0.1.0",
+    "sessionId": "session-1",
+    "snapshotVersion": 12,
+    "name": "play_card",
+    "arguments": {
+      "instanceId": "card-1",
+      "targetId": "jaw-worm-1"
+    }
+  }
+}
