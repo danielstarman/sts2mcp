@@ -27,6 +27,7 @@ public sealed class BridgeLifecycle
 
         var uri = new Uri($"ws://{host}:{port}");
         client = new WebSocketBridgeClient(uri);
+        client.SetIntentDispatcher(new GameIntentDispatcher());
     }
 
     /// <summary>

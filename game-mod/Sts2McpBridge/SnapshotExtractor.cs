@@ -20,6 +20,13 @@ namespace Sts2McpBridge;
 public static class SnapshotExtractor
 {
     private static int snapshotVersion;
+
+    /// <summary>
+    /// The current snapshot version counter. Used by <see cref="GameIntentDispatcher"/>
+    /// to include in intent results so the server knows which snapshot was current.
+    /// </summary>
+    public static int CurrentVersion => Volatile.Read(ref snapshotVersion);
+
     private static readonly string SessionId = Guid.NewGuid().ToString("D");
     private static readonly DateTimeOffset ConnectedAt = DateTimeOffset.UtcNow;
 
@@ -440,15 +447,7 @@ public static class SnapshotExtractor
         {
             var side = gameCombatState.CurrentSide;
             if (side == CombatSide.Player)
-            {
-                try
-                {
-                    if (combatManager.IsPlayPhase)
-                        return "player_turn";
-                }
-                catch { /* fall through to resolving */ }
-                return "resolving";
-            }
+                return "player_turn";
             if (side == CombatSide.Enemy)
                 return "enemy_turn";
         }
